@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Our Menu | Little Lemon</title>
+    <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+  </head>
+  <body>
+    <header><a href="{% url 'home' %}"><img src="{% static 'img/logo.png' %}" alt="Little Lemon"></a></header>
+    <nav>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'menu-page' %}">Menu</a></li>
+        <li><a href="{% url 'booking-page' %}">Book</a></li>
+      </ul>
+    </nav>
+    <main class="menu-page">
+      <h1>Our Menu</h1>
+      <p class="menu-intro">Fresh Mediterranean favourites, made for sharing.</p>
+      <ul id="menu-list" class="menu-grid" data-image-root="{% static 'img/' %}" aria-live="polite">
+        <li>Loading menu...</li>
+      </ul>
+      <p id="menu-status" role="status"></p>
+      <p><a id="menu-admin-link" href="/admin/restaurant/menuitem/add/" hidden>Add menu items in the admin panel</a></p>
+    </main>
+    <script src="{% static 'js/menu.js' %}?v=5" defer></script>
+  </body>
+</html>

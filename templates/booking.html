@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book a table | Little Lemon</title>
+    <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+      .booking-panel { max-width: 760px; margin: 2rem auto; }
+      .booking-panel form { margin: 1.5rem 0; }
+      .booking-panel input { margin: 0.4rem 0 1rem; }
+      .booking-panel button { cursor: pointer; }
+      .notice { min-height: 1.5rem; color: #495E57; }
+      #auth-forms[hidden], #logout-button[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <header><a href="{% url 'home' %}"><img src="{% static 'img/logo.png' %}" alt="Little Lemon"></a></header>
+    <nav>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'booking-page' %}">Book</a></li>
+      </ul>
+    </nav>
+    <main class="booking-panel">
+      <h1>Reserve a table</h1>
+        <p>Sign in or create an account to manage your reservation.</p>
+      <p id="auth-status" class="notice" role="status">You are not signed in.</p>
+      <button id="logout-button" class="button" type="button" hidden>Sign out</button>
+      <section id="auth-forms">
+        <article>
+          <h2>Sign in</h2>
+          <form id="login-form">
+            {% csrf_token %}
+            <label for="login-username">Username</label>
+            <input id="login-username" name="username" autocomplete="username" required>
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="button" type="submit">Sign in</button>
+          </form>
+        </article>
+        <article>
+          <h2>Create account</h2>
+          <form id="register-form">
+            {% csrf_token %}
+            <label for="register-username">Username</label>
+            <input id="register-username" name="username" autocomplete="username" required>
+            <label for="register-email">Email</label>
+            <input id="register-email" name="email" type="email" autocomplete="email">
+            <label for="register-password">Password (at least 8 characters)</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <button class="button" type="submit">Create account</button>
+          </form>
+        </article>
+      </section>
+      <div id="reservation-section" hidden>
+        <h2>Your reservation</h2>
+        <form id="booking-form">
+          <label for="booking-name">Name for the reservation</label>
+          <input id="booking-name" name="name" maxlength="255" required>
+          <label for="booking-guests">Number of guests</label>
+          <input id="booking-guests" name="no_of_guests" type="number" min="1" required>
+          <label for="booking-date">Date and time</label>
+          <input id="booking-date" name="booking_date" type="datetime-local" required>
+          <button class="button" type="submit">Reserve table</button>
+        </form>
+        <p id="booking-status" class="notice" role="status"></p>
+      </div>
+    </main>
+    <script src="{% static 'js/booking.js' %}?v=3" defer></script>
+  </body>
+</html>
