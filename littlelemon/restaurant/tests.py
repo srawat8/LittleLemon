@@ -16,6 +16,7 @@ class RestaurantApiTests(APITestCase):
         home_response = self.client.get('/')
         self.assertEqual(home_response.status_code, status.HTTP_200_OK)
         self.assertContains(home_response, 'href="/menu/">See our menu</a>')
+        self.assertContains(home_response, 'href="/book/" class="cta">Book now</a>')
         menu_response = self.client.get('/menu/')
         self.assertEqual(menu_response.status_code, status.HTTP_200_OK)
         self.assertContains(menu_response, 'id="menu-list"')
@@ -25,6 +26,16 @@ class RestaurantApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertContains(response, 'id="reservation-section" hidden')
         self.assertContains(response, 'name="csrfmiddlewaretoken"')
+
+    def test_white_noise_serves_site_static_assets(self):
+        for asset_path in (
+            '/static/img/head_chef.jpg',
+            '/static/img/logo_footer.png',
+            '/static/img/favicon.ico',
+        ):
+            with self.subTest(asset_path=asset_path):
+                response = self.client.get(asset_path)
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
 
     def test_registration_creates_user_and_returns_token(self):
         response = self.client.post(
