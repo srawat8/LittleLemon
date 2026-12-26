@@ -60,10 +60,18 @@ Setup:
    MYSQL_PORT=3306
 4. Run: python littlelemon/manage.py migrate
 5. Create an admin user (needed to change menu items): python littlelemon/manage.py createsuperuser
-6. Run: python littlelemon/manage.py runserver
+6. For a production-style local WSGI run on Windows, collect static files and
+   start Waitress from the Django project directory:
+   `python littlelemon/manage.py collectstatic --noinput`
+   `..\venv\Scripts\waitress-serve.exe --listen=127.0.0.1:8000 littlelemon.wsgi:application`
+   `STATIC_ROOT` is `littlelemon/staticfiles/`; WhiteNoise serves collected
+   production assets from there. In local development with `DJANGO_DEBUG=True`,
+   WhiteNoise reads static files directly from the configured static directories.
+7. For development only, run: python littlelemon/manage.py runserver
 
 The homepage is at /, the full menu is at /menu/, and the reservation page is
 at /book/. On the reservation page, create an account and sign in; the reservation
 form stays hidden until sign-in succeeds. Add menu items through /admin/; the menu
 page loads and lists all saved items from /api/menu-items/. The page uses the existing
 static/css/style.css and static/img assets.
+
